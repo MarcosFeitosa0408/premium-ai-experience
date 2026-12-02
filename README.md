@@ -1,12 +1,21 @@
 # Premium AI Experience — Soluções Empresariais
 
-Plataforma demonstrativa responsiva de Marcos Feitosa para serviços de Business Intelligence, automação inteligente e análise e qualidade de dados.
+Plataforma comercial e de análise empresarial responsiva de Marcos Feitosa para serviços de Business Intelligence, automação inteligente e análise e qualidade de dados.
 
 - [Acessar a plataforma](https://premium-ai-experience.pages.dev/)
 - [Experimentar os simuladores](https://premium-ai-experience.pages.dev/#simuladores)
 - [Portfólio profissional](https://marcosfeitosa-dev.com.br/)
 
-## Recursos
+## Business Analytics — análise de dados reais
+
+- Acesse `analytics.html` para importar CSV UTF-8 de até 10 MB, com cabeçalhos e até 50 mil registros / 100 colunas. Arquivos Excel precisam ser salvos como CSV UTF-8 primeiro.
+- Confirme manualmente as colunas de receita, custo, agrupamento e formato numérico. O resultado simplificado não é lucro contábil. Não há inferência de colunas financeiras sem confirmação.
+- Qualidade de dados: linhas idênticas, campos ausentes, estrutura incorreta e valores financeiros inválidos. Registros separados são revisáveis; linhas idênticas legítimas podem ser incluídas explicitamente.
+- Dashboard calculado a partir dos dados aceitos, filtro por categoria, recomendações determinísticas, exportação CSV e impressão/PDF pelo navegador.
+- Processamento inteiramente local, sem APIs externas, sem armazenamento persistente e sem IA generativa. A base de exemplo é fictícia; nenhum arquivo de cliente deve ser versionado no GitHub.
+- Testes de lógica executados durante a implementação: 15 verificações incluindo CSV com aspas e quebras, formatos numéricos, duplicidade, rejeição, agregação, filtro e proteção contra fórmulas na exportação. A validação visual em navegador e deploy ainda precisa ser realizada.
+
+## Recursos demonstrativos
 
 - Interface azul e roxa, animações CSS, gráfico SVG ilustrativo e controle de movimento.
 - Dashboard demonstrativo com quatro segmentos, receita, custos, resultado simplificado, margem, pedidos, ticket médio e gráfico mensal.
