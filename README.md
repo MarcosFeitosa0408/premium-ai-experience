@@ -6,14 +6,13 @@ Plataforma comercial e de análise empresarial responsiva de Marcos Feitosa para
 - [Experimentar os simuladores](https://premium-ai-experience.pages.dev/#simuladores)
 - [Portfólio profissional](https://marcosfeitosa-dev.com.br/)
 
-## Business Analytics — análise de dados reais
+## Business Analytics 2.0 — jornada comercial e ambiente profissional
 
-- Acesse `analytics.html` para importar CSV UTF-8 de até 10 MB, com cabeçalhos e até 50 mil registros / 100 colunas. Arquivos Excel precisam ser salvos como CSV UTF-8 primeiro.
-- Confirme manualmente as colunas de receita, custo, agrupamento e formato numérico. O resultado simplificado não é lucro contábil. Não há inferência de colunas financeiras sem confirmação.
-- Qualidade de dados: linhas idênticas, campos ausentes, estrutura incorreta e valores financeiros inválidos. Registros separados são revisáveis; linhas idênticas legítimas podem ser incluídas explicitamente.
-- Dashboard calculado a partir dos dados aceitos, filtro por categoria, recomendações determinísticas, exportação CSV e impressão/PDF pelo navegador.
-- Processamento inteiramente local, sem APIs externas, sem armazenamento persistente e sem IA generativa. A base de exemplo é fictícia; nenhum arquivo de cliente deve ser versionado no GitHub.
-- Testes de lógica executados durante a implementação: 15 verificações incluindo CSV com aspas e quebras, formatos numéricos, duplicidade, rejeição, agregação, filtro e proteção contra fórmulas na exportação. A validação visual em navegador e deploy ainda precisa ser realizada.
+A página pública mantém os simuladores fictícios. Para analisar uma planilha própria, o visitante registra empresa, responsável, WhatsApp, e-mail opcional e necessidade, aceitando expressamente o cadastro para atendimento. O servidor D1 grava o protocolo e a autorização, e o cliente entra em contato pelo WhatsApp. O administrador confirma o contato, aprova o cadastro e envia um código aleatório válido por sete dias. O código pode ser revogado.
+
+O ambiente autorizado permite importar CSV UTF-8 (até 10 MB, 50 mil registros e 100 colunas) e ver apenas quantidades, linhas repetidas, campos ausentes e inconsistências estruturais. O processamento do arquivo acontece no navegador. O cliente pode registrar separadamente a autorização expressa para compartilhar sua planilha, ou revogá-la; o histórico é registrado. Não existe envio automático do arquivo nem armazenamento de planilhas no servidor. Combine um canal seguro antes de compartilhar.
+
+O portal profissional em /admin exige uma chave de acesso privada configurada no Cloudflare. O backend valida a credencial, cria sessão HttpOnly, Secure, SameSite=Strict e armazena somente o hash da sessão. As rotas de listagem, aprovação, revogação, exclusão e /admin/workspace verificam a sessão no servidor. A central profissional reutiliza o analisador CSV completo: mapeamento de colunas, diagnóstico, indicadores, filtros, recomendações determinísticas e exportação CSV/PDF via navegador. Não é um ERP multiempresa completo: cadastros são por solicitação, sem deduplicação automática; integração de sistemas, IA generativa, armazenamento isolado de arquivos e automações recorrentes ainda não foram implementados.
 
 ## Recursos demonstrativos
 
@@ -33,11 +32,11 @@ Os dados dos simuladores são fictícios. As estimativas não garantem economia 
 
 ## Tecnologias e execução
 
-HTML, CSS, JavaScript e SVG. Abra `index.html` em um navegador moderno. Não requer instalação, APIs externas ou modelos de IA em execução.
+HTML, CSS, JavaScript, SVG, Cloudflare Pages Functions em modo avançado (`_worker.js`) e banco Cloudflare D1. A página demonstrativa pode ser aberta localmente; os recursos de cadastro, autorização e administração requerem o backend configurado.
 
 ## Publicação
 
-Cloudflare Pages integrado ao GitHub: branch `main`, framework None, comando `exit 0`, diretório de saída `.`. A página comercial fica no Cloudflare, e o portfólio profissional no GitHub Pages aponta para ela.
+Cloudflare Pages integrado ao GitHub: branch `main`, framework None, comando `exit 0`, diretório de saída `.`. A página comercial fica no Cloudflare, e o portfólio profissional no GitHub Pages aponta para ela. **Não mesclar nem divulgar o novo portal antes da configuração e validação descritas em DEPLOY.md.**
 
 ## Verificação
 
@@ -47,3 +46,7 @@ Cloudflare Pages integrado ao GitHub: branch `main`, framework None, comando `ex
 - Conferir alternância dos segmentos, controles de automação, reinicialização, registros rejeitados, seleção de orçamento, mensagem WhatsApp e layout móvel.
 
 A apresentação em vídeo com avatar é um material de divulgação planejado, ainda não concluído.
+
+## Validação da branch 2.0
+
+15 verificações da lógica analítica original foram aprovadas. Na evolução comercial, 23 verificações adicionais passaram em ambiente simulado: acesso anônimo negado, falha fechada sem configuração, origem externa bloqueada, validação do cadastro e consentimento, ausência do motor profissional na página pública, esquema e sintaxe dos scripts. Não foram executados testes integrados no D1/Cloudflare real, nem validação visual no navegador. Não tratar isso como auditoria de segurança.
