@@ -69,7 +69,7 @@ async function route(req,env){
   if(m==="POST"&&p==="/api/client/logout")return json({ok:true},200,{"Set-Cookie":cookie("mf_client","",0)});
   const l=await client(req,env);if(!l)return fail("Autorização necessária.",401);
   if(m==="GET"&&p==="/api/client/status")return json(l);
-  if(m==="POST"&&p==="/api/client/consent"){const v=await body(req);if(typeof v.consent!=="boolean")return fail("Escolha inválida.");const t=getCookie(req,"mf_client");await env.DB.prepare("UPDATE leads SET share_consent_at=?,share_consent_text=? WHERE id=? AND access_hash=? AND status='approved' AND access_expires>?").bind(v.consent?now():null,v.consent?SHARE_CONSENT:null,l.id,await hash(t),now()).run();return json({ok:true})}
+  if(m==="POST"&&p==="/api/client/consent"){const v=await body(req);if(typeof v.consent!=="boolean")return fail("Escolha inválida.");const t=getCookie(req,"mf_client");const digest=await hash(t),stamp=now();const result=await env.DB.batch([env.DB.prepare("INSERT INTO consent_events(event_id,lead_id,action,recorded_at,notice) SELECT ?,id,?,?,? FROM leads WHERE id=? AND access_hash=? AND status='approved' AND access_expires>?").bind(crypto.randomUUID(),v.consent?"grant":"withdraw",stamp,SHARE_CONSENT,l.id,digest,stamp),env.DB.prepare("UPDATE leads SET share_consent_at=?,share_consent_text=? WHERE id=? AND access_hash=? AND status='approved' AND access_expires>?").bind(v.consent?stamp:null,v.consent?SHARE_CONSENT:null,l.id,digest,stamp)]);return result[1].meta.changes?json({ok:true}):fail("Autorização expirada ou revogada.",401)}
  }
  return fail("Não encontrado.",404);
 }
