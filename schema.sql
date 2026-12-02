@@ -11,3 +11,10 @@ CREATE INDEX IF NOT EXISTS leads_created ON leads(created_at DESC);
 CREATE TABLE IF NOT EXISTS admin_sessions (token_hash TEXT PRIMARY KEY, expires INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS rate_limits (bucket TEXT PRIMARY KEY, hits INTEGER NOT NULL, expires INTEGER NOT NULL);
 CREATE INDEX IF NOT EXISTS rate_expiry ON rate_limits(expires);
+
+CREATE TABLE IF NOT EXISTS consent_events (
+ event_id TEXT PRIMARY KEY, lead_id TEXT NOT NULL REFERENCES leads(id) ON DELETE CASCADE,
+ action TEXT NOT NULL CHECK(action IN ('grant','withdraw')), recorded_at INTEGER NOT NULL,
+ notice TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS consent_lead ON consent_events(lead_id, recorded_at DESC);
