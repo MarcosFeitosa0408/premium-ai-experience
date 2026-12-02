@@ -27,13 +27,13 @@ async function client(req,env){const t=getCookie(req,"mf_client");if(!validToken
 async function route(req,env){
  const u=new URL(req.url),p=u.pathname,m=req.method;
  // Explicit asset allowlist prevents direct access to code, migrations or workspace.
- if((m==="GET"||m==="HEAD")&&["/","/index.html","/analytics.html","/favicon.ico","/robots.txt","/sitemap.xml"].includes(p))return env.ASSETS.fetch(req);
+ if((m==="GET"||m==="HEAD")&&["/","/index.html","/analytics","/analytics.html","/favicon.ico","/robots.txt","/sitemap.xml"].includes(p))return env.ASSETS.fetch(req);
  if(!p.startsWith("/api/")&&!["/admin","/admin/workspace","/client"].includes(p))return fail("Não encontrado.",404);
  if(!env.DB||typeof env.ADMIN_ACCESS_KEY!=="string"||env.ADMIN_ACCESS_KEY.length<32)return fail("Atendimento ainda não configurado. Use os simuladores ou fale com o analista.",503);
  if(m==="POST"&&req.headers.get("Origin")!==u.origin)return fail("Origem não autorizada.",403);
  if(m==="GET"&&p==="/admin")return html(ADMIN);
  if(m==="GET"&&p==="/admin/workspace")return await admin(req,env)?html(WORKSPACE):redirect("/admin");
- if(m==="GET"&&p==="/client")return await client(req,env)?html(CLIENT):redirect("/analytics.html");
+ if(m==="GET"&&p==="/client")return await client(req,env)?html(CLIENT):redirect("/analytics");
  if(m==="POST"&&p==="/api/register"){
   if(await limited(env,req,"register",8))return fail("Limite temporário. Tente mais tarde.",429);
   const v=validateLead(await body(req)),id=crypto.randomUUID(),t=now();
