@@ -18,3 +18,11 @@ CREATE TABLE IF NOT EXISTS consent_events (
  notice TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS consent_lead ON consent_events(lead_id, recorded_at DESC);
+
+-- Recebimento voluntário: uma cópia CSV por empresa, sem R2 nesta fase.
+CREATE TABLE IF NOT EXISTS received_files (
+ lead_id TEXT PRIMARY KEY REFERENCES leads(id) ON DELETE CASCADE,
+ name TEXT NOT NULL, size INTEGER NOT NULL CHECK(size BETWEEN 1 AND 262144),
+ csv TEXT NOT NULL, received_at INTEGER NOT NULL, consent_at INTEGER NOT NULL,
+ notice TEXT NOT NULL
+);
